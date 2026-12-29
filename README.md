@@ -55,12 +55,9 @@ Pin BLAS/OpenMP to a single thread for deterministic, low-memory runs:
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python generate/fig4.py
 ```
 
-The large-block two-band entropy scans (`ell` up to 4096 in `data/inputs/scanA.json`, `scanM.json`, and `S_table_*.json`) are archived precomputed inputs. Independent verification scripts in `checks/` test both those archived inputs and the additional numerical claims in the text:
+The large-block two-band entropy scans (`ell` up to 4096 in `data/inputs/scanA.json`, `scanM.json`, and `S_table_*.json`) are archived precomputed inputs. Verification scripts in `checks/` test those archived inputs and regenerated outputs:
 
 - [`checks/entropy_samples.py`](checks/entropy_samples.py): recomputes a sample of block entropies across `scanA.json`, `scanM.json`, and `S_table_*.json` directly from the Bloch matrices (~5 s).
-- [`checks/number_variance.py`](checks/number_variance.py): checks the particle-number variance scaling law of Eq. (13) and Sec. S6B at $\ell = 1024$ (~1.5 min).
-- [`checks/open_boundaries.py`](checks/open_boundaries.py) (with helper [`checks/common.py`](checks/common.py)): checks the open-chain statements in Sec. S6C (infinite-chain vs. ring vs. open chain at $L=64$, skin effect, $10^{-12}J$ perturbation sensitivity at $L=64, 128, 256$, gapped-side agreement, and zero-flux $O(1/L)$ convergence; ~50 s).
-- [`checks/open_precision.py`](checks/open_precision.py): 60-digit arbitrary-precision (`mpmath`) open-chain verification at $L = 64, 72, 88$ (~20 s).
 - [`checks/compare_data.py`](checks/compare_data.py): compares a regenerated `data/` tree against the archived reference dataset.
 
 ## Repository layout
