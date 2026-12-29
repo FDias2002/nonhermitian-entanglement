@@ -1,0 +1,10 @@
+/data/
+/figures/
+*.pdf
+*.png
+*.zip
+*.tar.gz
+__pycache__/
+.ruff_cache/
+.venv/
+.DS_Store
